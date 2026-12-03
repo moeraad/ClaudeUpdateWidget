@@ -1,0 +1,72 @@
+<Window x:Class="ClaudeUpdateWidget.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Claude Update Widget"
+        Width="340" SizeToContent="Height"
+        WindowStyle="None" ResizeMode="NoResize" AllowsTransparency="True" Background="Transparent"
+        ShowInTaskbar="False" ShowActivated="False"
+        FontFamily="Segoe UI Variable Text, Segoe UI" FontSize="12" Foreground="#F2EFEA">
+
+    <Window.Resources>
+        <BooleanToVisibilityConverter x:Key="Visible" />
+        <Style x:Key="Dim" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#A8A29A" />
+        </Style>
+
+        <DataTemplate x:Key="ProductRow">
+            <StackPanel Margin="0,10,0,0">
+                <DockPanel>
+                    <Button DockPanel.Dock="Right" Content="{Binding ActionText}" Click="Action_Click"
+                            Padding="8,1" Cursor="Hand">
+                        <Button.Style>
+                            <Style TargetType="Button">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding ActionText}" Value="{x:Null}">
+                                        <Setter Property="Visibility" Value="Collapsed" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Button.Style>
+                    </Button>
+                    <TextBlock Text="{Binding Name}" FontSize="13" FontWeight="SemiBold" />
+                </DockPanel>
+                <TextBlock Style="{StaticResource Dim}" Margin="0,2,0,0">
+                    <Run Text="Installed " /><Run Text="{Binding Installed, Mode=OneWay}" Foreground="#F2EFEA" />
+                    <Run Text="   Latest " /><Run Text="{Binding Latest, Mode=OneWay}" Foreground="#F2EFEA" />
+                </TextBlock>
+                <ProgressBar Height="5" Margin="0,5,0,0" Maximum="100" BorderThickness="0"
+                             Foreground="#D97757" Background="#3A3733"
+                             Value="{Binding Percent, Mode=OneWay}"
+                             IsIndeterminate="{Binding Indeterminate}"
+                             Visibility="{Binding ShowProgress, Converter={StaticResource Visible}}" />
+                <TextBlock Style="{StaticResource Dim}" Margin="0,3,0,0" TextWrapping="Wrap"
+                           MaxHeight="48" TextTrimming="CharacterEllipsis"
+                           Text="{Binding Status}" ToolTip="{Binding Status}" />
+            </StackPanel>
+        </DataTemplate>
+    </Window.Resources>
+
+    <Border Background="#F0211F1C" CornerRadius="12" Padding="14,12" BorderBrush="#40FFFFFF"
+            BorderThickness="1" MouseLeftButtonDown="Drag">
+        <Border.ContextMenu>
+            <ContextMenu Foreground="Black">
+                <MenuItem Header="Check now" Click="CheckNow_Click" />
+                <MenuItem x:Name="AutoUpdateItem" Header="Update automatically" IsCheckable="True"
+                          Click="AutoUpdate_Click" />
+                <MenuItem x:Name="StartupItem" Header="Start with Windows" IsCheckable="True"
+                          Click="Startup_Click" />
+                <Separator />
+                <MenuItem Header="Exit" Click="Exit_Click" />
+            </ContextMenu>
+        </Border.ContextMenu>
+
+        <StackPanel>
+            <DockPanel>
+                <TextBlock x:Name="CheckedText" DockPanel.Dock="Right" Style="{StaticResource Dim}"
+                           VerticalAlignment="Center" />
+                <TextBlock Text="Claude updates" FontSize="14" FontWeight="SemiBold" Foreground="#D97757" />
+            </DockPanel>
+            <ItemsControl x:Name="Rows" ItemTemplate="{StaticResource ProductRow}" />
+        </StackPanel>
+    </Border>
+</Window>
