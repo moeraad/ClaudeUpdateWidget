@@ -46,3 +46,7 @@ If Windows refuses to install Claude Desktop without elevation, the row shows
 The Desktop endpoint is undocumented and may change.
 
 Settings and partial downloads are kept in `%LOCALAPPDATA%\ClaudeUpdateWidget`.
+
+## License
+
+[MIT](LICENSE)
